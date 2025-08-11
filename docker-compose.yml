@@ -1,0 +1,20 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    environment:
+      - CORS_ALLOW_ORIGINS=http://localhost:3000
+      - JWT_SECRET=change-me
+    ports:
+      - "8000:8000"
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    environment:
+      - VITE_API_BASE=http://localhost:8000
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
